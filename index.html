@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dofus Map - Carte des Ressources</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Dofus Map - Carte des Ressources</h1>
+            <div class="header-controls">
+                <button id="edit-mode-btn" class="btn btn-secondary">Mode Édition</button>
+                <button id="export-btn" class="btn btn-primary">Exporter en Lua</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar avec filtres -->
+            <aside class="sidebar">
+                <div class="filters-section">
+                    <h2>Filtres de Ressources</h2>
+                    
+                    <!-- Filtres par profession -->
+                    <div class="filter-group">
+                        <h3>Professions</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn" data-filter="alchemist">Alchimiste</button>
+                            <button class="filter-btn" data-filter="fisherman">Pêcheur</button>
+                            <button class="filter-btn" data-filter="farmer">Paysan</button>
+                            <button class="filter-btn" data-filter="lumberjack">Bûcheron</button>
+                            <button class="filter-btn" data-filter="miner">Mineur</button>
+                        </div>
+                    </div>
+
+                    <!-- Ressources par profession (chargées dynamiquement) -->
+                    <div id="profession-resources" class="filter-group">
+                        <!-- Les ressources seront ajoutées ici dynamiquement -->
+                    </div>
+
+                    <!-- Sélecteur de monde -->
+                    <div class="filter-group">
+                        <h3>Monde</h3>
+                        <select id="world-selector">
+                            <option value="1">Monde des Douze</option>
+                        </select>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Zone de carte -->
+            <main class="map-container">
+                <div id="map-grid" class="map-grid"></div>
+                <div class="map-info">
+                    <span id="coordinates">Coordonnées: -</span>
+                    <span id="zoom-level" style="margin-left: 20px;">Zoom: 100%</span>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
+

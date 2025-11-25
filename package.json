@@ -1,0 +1,35 @@
+{
+  "name": "dofus-map",
+  "version": "1.0.0",
+  "description": "Application Windows pour recréer la carte des ressources du jeu Dofus",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": ["dofus", "map", "resources"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@kazuph/mcp-taskmanager": "^1.0.2",
+    "@modelcontextprotocol/server-sequential-thinking": "^2025.7.1"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "shadcn": "^3.5.0"
+  },
+  "build": {
+    "appId": "com.dofusmap.app",
+    "productName": "Dofus Map",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/@kazuph/**",
+      "!node_modules/@modelcontextprotocol/**"
+    ]
+  }
+}
